@@ -59,7 +59,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_24090013_top___024root final : public V
         CData/*0:0*/ __VicoFirstIteration;
         CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
         CData/*0:0*/ __VactContinue;
-        VL_INW(inst_rom_1,639,0,20);
+        VL_INW(inst_rom_1,16383,0,512);
         IData/*31:0*/ ysyx_24090013_top__DOT__instrom_openmips_data;
         IData/*31:0*/ ysyx_24090013_top__DOT__openmips_instrom_addr;
         IData/*31:0*/ ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__pc_id_pc;
@@ -82,7 +82,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_24090013_top___024root final : public V
         IData/*31:0*/ ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__i0__DOT__i0__DOT__lut_out;
     };
     struct {
-        IData/*31:0*/ __VdfgRegularize_hd87f99a1_0_0;
         IData/*31:0*/ __VactIterCount;
         VlUnpacked<SData/*10:0*/, 7> ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_id0__DOT__i1__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*6:0*/, 7> ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_id0__DOT__i1__DOT__i0__DOT__key_list;
@@ -130,7 +129,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_24090013_top___024root final : public V
         VlUnpacked<CData/*3:0*/, 6> ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_ex0__DOT__i4__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*4:0*/, 6> ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_ex0__DOT__i4__DOT__i0__DOT__data_list;
         VlUnpacked<IData/*31:0*/, 32> ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_registerfile0__DOT__i0__DOT__rf;
-        VlUnpacked<IData/*31:0*/, 20> ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__inst_rom;
+        VlUnpacked<IData/*31:0*/, 512> ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__inst_rom;
         VlUnpacked<QData/*32:0*/, 2> ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__i0__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*0:0*/, 2> ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__i0__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 2> ysyx_24090013_top__DOT__ysyx_24090013_instrom0__DOT__i0__DOT__i0__DOT__data_list;

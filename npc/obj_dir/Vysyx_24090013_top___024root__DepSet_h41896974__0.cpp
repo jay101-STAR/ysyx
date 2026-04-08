@@ -6,6 +6,16 @@
 #include "Vysyx_24090013_top__Syms.h"
 #include "Vysyx_24090013_top___024root.h"
 
+extern "C" void get_pc_value(int station);
+
+VL_INLINE_OPT void Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_pc0__DOT__get_pc_value_TOP(IData/*31:0*/ station) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_pc0__DOT__get_pc_value_TOP\n"); );
+    // Body
+    int station__Vcvt;
+    for (size_t station__Vidx = 0; station__Vidx < 1; ++station__Vidx) station__Vcvt = station;
+    get_pc_value(station__Vcvt);
+}
+
 extern "C" void ebreak(int station, int inst);
 
 VL_INLINE_OPT void Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_id0__DOT__ebreak_TOP(IData/*31:0*/ station, IData/*31:0*/ inst) {
@@ -18,16 +28,15 @@ VL_INLINE_OPT void Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top_
     ebreak(station__Vcvt, inst__Vcvt);
 }
 
-extern "C" void get_register_value(int reg_num, int source_value);
+extern "C" void set_gpr_ptr(const svOpenArrayHandle a);
 
-VL_INLINE_OPT void Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_registerfile0__DOT__i0__DOT__get_register_value_TOP(IData/*31:0*/ reg_num, IData/*31:0*/ source_value) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_registerfile0__DOT__i0__DOT__get_register_value_TOP\n"); );
+VL_INLINE_OPT void Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_registerfile0__DOT__i0__DOT__set_gpr_ptr__Vdpioc2_TOP(const VlUnpacked<IData/*31:0*/, 32> &a) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_24090013_top___024root____Vdpiimwrap_ysyx_24090013_top__DOT__ysyx_24090013_openmips0__DOT__ysyx_24090013_registerfile0__DOT__i0__DOT__set_gpr_ptr__Vdpioc2_TOP\n"); );
     // Body
-    int reg_num__Vcvt;
-    for (size_t reg_num__Vidx = 0; reg_num__Vidx < 1; ++reg_num__Vidx) reg_num__Vcvt = reg_num;
-    int source_value__Vcvt;
-    for (size_t source_value__Vidx = 0; source_value__Vidx < 1; ++source_value__Vidx) source_value__Vcvt = source_value;
-    get_register_value(reg_num__Vcvt, source_value__Vcvt);
+    static const int a__Vopenprops__ulims[2] = {31, 0};
+    static const VerilatedVarProps a__Vopenprops(VLVT_UINT32, VLVD_IN, VerilatedVarProps::Packed(), 31, 0, VerilatedVarProps::Unpacked(), 1, a__Vopenprops__ulims);
+    VerilatedDpiOpenVar a__Vopenarray (&a__Vopenprops, &a);
+    set_gpr_ptr(&a__Vopenarray);
 }
 
 #ifdef VL_DEBUG

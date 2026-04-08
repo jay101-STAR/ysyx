@@ -32,7 +32,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_24090013_top VL_NOT_FINAL : public Veri
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clk,0,0);
     VL_IN8(&rst,0,0);
-    VL_INW(&inst_rom_1,639,0,20);
+    VL_INW(&inst_rom_1,16383,0,512);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

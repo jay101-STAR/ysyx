@@ -18,7 +18,7 @@ Vysyx_24090013_top__Syms::Vysyx_24090013_top__Syms(VerilatedContext* contextp, c
     , TOP{this, namep}
 {
         // Check resources
-        Verilated::stackCheck(197);
+        Verilated::stackCheck(333);
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-12);
     _vm_contextp__->timeprecision(-12);

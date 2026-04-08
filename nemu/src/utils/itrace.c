@@ -77,7 +77,7 @@ int func_num = 0;               //符号表中type为func的数量
 //解析elf文件并找到符号表和字符窜表
 void parse_elf(const char *elf_file){
 	if(elf_file == NULL) {
-		printf("can not find elf_file\n");
+		Log("can not find elf_file");
 		return ;
 	}
 

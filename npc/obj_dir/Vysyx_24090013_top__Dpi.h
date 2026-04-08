@@ -16,10 +16,12 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at /home/jay/Desktop/ics2024/ysyx-workbench/npc/vsrc/ysyx_24090013_id.v:18:32
+    // DPI import at /home/jay/Desktop/ics2024/ysyx-workbench/npc/vsrc/ysyx_24090013_id.v:22:32
     extern void ebreak(int station, int inst);
-    // DPI import at /home/jay/Desktop/ics2024/ysyx-workbench/npc/vsrc/ysyx_24090013_registerfile.v:31:32
-    extern void get_register_value(int reg_num, int source_value);
+    // DPI import at /home/jay/Desktop/ics2024/ysyx-workbench/npc/vsrc/ysyx_24090013_pc.v:13:32
+    extern void get_pc_value(int station);
+    // DPI import at /home/jay/Desktop/ics2024/ysyx-workbench/npc/vsrc/ysyx_24090013_registerfile.v:32:39
+    extern void set_gpr_ptr(const svOpenArrayHandle a);
 
 #ifdef __cplusplus
 }
