@@ -5,6 +5,8 @@
 #include "../include/paddr.h"
 #include "../include/utils.h"
 
+extern riscv32_CPU_state npc;
+
 void (*ref_difftest_memcpy)(paddr_t addr, void *buf, size_t n,
                             bool direction) = NULL;
 void (*ref_difftest_regcpy)(void *dut, bool direction) = NULL;

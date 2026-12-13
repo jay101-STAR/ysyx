@@ -22,6 +22,7 @@ void sdb_set_batch_mode();
 void init_mem();
 extern Vysyx_24090013_top *ysyx_24090013_top;
 void reset(int n, Vysyx_24090013_top *ysyx_24090013_top);
+void update_npc_state();
 
 NPCState npc_state = {NPC_STOP, 0, 0};
 

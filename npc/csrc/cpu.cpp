@@ -13,6 +13,7 @@ static bool g_print_step = false;
 extern Vysyx_24090013_top *ysyx_24090013_top;
 extern void single_cycle(Vysyx_24090013_top *ysyx_24090013_top);
 extern int pc_value;
+void update_npc_state();
 
 static void exec_once(Decode *s) {
   s->pc = pc_value;
