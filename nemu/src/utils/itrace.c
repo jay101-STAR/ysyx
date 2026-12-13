@@ -166,6 +166,18 @@ void ftrace_call(paddr_t pc,paddr_t func_addr,bool is_tail){
 		printf("ftrace_call can not find symbol\n");
 		return;
 	}
+
+  // A non-linking jump is only a tail-call candidate at a known entry.
+  if (is_tail) {
+    bool known_entry = false;
+    for (int i = 0; i < func_num; i++) {
+      if (func_addr == symbol[i].addr) {
+        known_entry = true;
+        break;
+      }
+    }
+    if (!known_entry) return;
+  }
 	//输出调用函数的指令所在的地址
 	/* for(int t = 0; t < func_num ; t ++){ */
 	/* if(pc > symbol[t].addr && pc <= (symbol[t].addr + symbol[t].size)) { */
@@ -177,7 +189,7 @@ void ftrace_call(paddr_t pc,paddr_t func_addr,bool is_tail){
 
 	//输出空格
 	for(int j=0; j < call_depth; j ++) printf("  ");
-	call_depth++;
+	if (!is_tail) call_depth++;
 
 	//输出函数名和函数地址
 	int k = 0;
@@ -185,7 +197,6 @@ void ftrace_call(paddr_t pc,paddr_t func_addr,bool is_tail){
 	if(func_addr == symbol[k].addr ) {
 	     if( is_tail == true){
 	     printf("call_tail  [%s@0x%08x]\n",symbol[k].name,symbol[k].addr);
-	     call_depth--;
 	     break;
 	     } else if(is_tail == false){
 	     printf("call  [%s@0x%08x]\n",symbol[k].name,symbol[k].addr);
@@ -196,13 +207,13 @@ void ftrace_call(paddr_t pc,paddr_t func_addr,bool is_tail){
 
 	//如果找不到对应函数就输出？？？
 	if(k == (func_num)){
-	     printf("call  [%s@0x%08x]\n","???",symbol[k].addr);
+	     printf("call  [%s@0x%08x]\n","???",func_addr);
 	}
 }
 
 
-//该函数用于在函数返回时输出调研函数的名字和地址,is_tail表示是否是尾调用
-void ftrace_ret(paddr_t pc,bool is_tail){
+//该函数用于在函数返回时输出函数的名字
+void ftrace_ret(paddr_t pc){
 	if(symbol == NULL){
 		printf("ftrace_call can not find symbol\n");
 		return;
@@ -216,13 +227,13 @@ void ftrace_ret(paddr_t pc,bool is_tail){
 	/* } */
 	     printf("0x%08x:\t",pc);
 	//输出空格
-	call_depth--;
+	if (call_depth > 0) call_depth--;
 	for(int j=0; j < call_depth; j ++) printf("  ");
 
 	//输出函数名和函数地址
 	int k = 0;
 	for(k = 0; k < func_num ; k ++){
-	if(pc > symbol[k].addr && pc <= (symbol[k].addr + symbol[k].size)) {
+	if(pc >= symbol[k].addr && pc - symbol[k].addr < symbol[k].size) {
 	     printf("ret  [%s]\n",symbol[k].name);
 	     break;
 	  }

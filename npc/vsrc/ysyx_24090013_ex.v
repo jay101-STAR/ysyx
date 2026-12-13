@@ -1,17 +1,17 @@
 `include "ysyx_24090013_define.v"
 `include "ysyx_24090013_muxwithdefault.v"
 module ysyx_24090013_ex (
-    input [3:0] id_ex_aluc,
-    input [7:0] id_ex_alucex,
-    input [4:0] id_ex_rd_addr,
-    input id_ex_rd_wen,
-    input [31:0] id_ex_rs1_data,
+    input  [ 3:0] id_ex_aluc,
+    input  [ 7:0] id_ex_alucex,
+    input  [ 4:0] id_ex_rd_addr,
+    input         id_ex_rd_wen,
+    input  [31:0] id_ex_rs1_data,
     id_ex_rs2_data,
-    input [31:0] id_ex_pc,
+    input  [31:0] id_ex_pc,
     output [31:0] ex_reg_rd_data,
-    output [4:0] ex_reg_rd_addr,
-    output ex_reg_rd_wen,
-    output ex_pc_pc_wen,
+    output [ 4:0] ex_reg_rd_addr,
+    output        ex_reg_rd_wen,
+    output        ex_pc_pc_wen,
     output [31:0] ex_pc_pc_data
 
 );

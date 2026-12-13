@@ -1,6 +1,8 @@
 #include "../include/common.h"
 #include "../include/debug.h"
 #include "../include/deocde.h"
+#include "../include/difftest.h"
+#include "../include/isa.h"
 #include <Vysyx_24090013_top.h>
 #include <cstdio>
 #include <locale.h>
@@ -16,6 +18,7 @@ static void exec_once(Decode *s) {
   s->pc = pc_value;
   s->snpc = s->pc + 4;
   single_cycle(ysyx_24090013_top);
+  update_npc_state();
   s->dnpc = pc_value;
 #ifdef CONFIG_ITRACE
   char *p = s->logbuf;
@@ -49,9 +52,9 @@ static void execute(uint64_t n) {
   Decode s;
   for (; n > 0; n--) {
     exec_once(&s);
+    difftest_step(s.pc);
     // g_nr_guest_inst++;   use to count the number of total insturtion
     // trace_and_difftest(&s, cpu.pc);
-    printf("npc_state=%d\n", npc_state.state);
     if (npc_state.state != NPC_RUNNING)
       break;
     // IFDEF(CONFIG_DEVICE, device_update());
@@ -74,7 +77,6 @@ void cpu_exec(uint64_t n) {
 
   execute(n);
 
-  printf("npc_state.halt_ret=%d\n", npc_state.halt_ret);
   // uint64_t timer_end = get_time();
   // g_timer += timer_end - timer_start;
 
@@ -94,9 +96,8 @@ void cpu_exec(uint64_t n) {
         npc_state.halt_pc);
     if (npc_state.halt_ret != 0)
       IFDEF(CONFIG_ITRACE, display_inst());
-    // fall through
+    break;
   case NPC_QUIT:
-    // statistic();
-    printf("npc_state=NPC_QUIT\n");
+    break;
   }
 }

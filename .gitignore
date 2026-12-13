@@ -1,5 +1,7 @@
 *.*
 *
+!yosys-sta/scripts/*.tcl
+!yosys-sta/scripts/*.json
 !*/
 !/nemu/*
 !/nexus-am/*
@@ -10,3 +12,4 @@
 !README.md
 !.gitignore
 !init.sh
+/.cache/

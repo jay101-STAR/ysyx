@@ -1,0 +1,6 @@
+ftrace: 0x80000004: call [outer@0x8000000c]
+ftrace: 0x80000010:   call [middle@0x8000001c]
+ftrace: 0x80000020:     call [leaf@0x8000002c]
+ftrace: 0x80000030:     ret [leaf]
+ftrace: 0x80000028:   ret [middle]
+ftrace: 0x80000018: ret [outer]

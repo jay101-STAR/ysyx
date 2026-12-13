@@ -7,6 +7,10 @@
 !*.v
 !*.cc
 !*.cpp
+!*.sdc
+!*.sh
+!*.expected
 !.gitignore
 !README.md
 build/
+obj_dir/

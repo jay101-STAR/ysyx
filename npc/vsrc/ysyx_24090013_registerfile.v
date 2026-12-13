@@ -29,15 +29,19 @@ module registerfile #(parameter ADDR_WIDTH = 1,parameter DATA_WIDTH = 1) (
   output [31:0] rs2_rdata
 );
 	 /* import "DPI-C" function void get_register_value(input int reg_num, input int source_value); */
-         import "DPI-C" function void set_gpr_ptr(input logic [32:0] a []);
+`ifndef SYNTHESIS
+         import "DPI-C" function void set_gpr_ptr(input logic [31:0] a []);
+`endif
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
   always @(posedge clk) begin
-    if (wen) rf[waddr] <= wdata;
+    if (wen && waddr != 0) rf[waddr] <= wdata;
   end
-  assign rs1_rdata = rs1_ren? rf[rs1_raddr] : 32'b0;
-  assign rs2_rdata = rs2_ren? rf[rs2_raddr] : 32'b0;
+  assign rs1_rdata = (rs1_ren && rs1_raddr != 0) ? rf[rs1_raddr] : 32'b0;
+  assign rs2_rdata = (rs2_ren && rs2_raddr != 0) ? rf[rs2_raddr] : 32'b0;
   /* always@(*)begin */
 	/* get_register_value(28,rf[28]); */
   /* end */ 
+`ifndef SYNTHESIS
 initial set_gpr_ptr(rf);  // rf为通用寄存器的二维数组变量
+`endif
 endmodule

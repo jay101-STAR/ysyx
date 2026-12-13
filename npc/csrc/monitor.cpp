@@ -1,23 +1,29 @@
 #include "../include/common.h"
 #include "../include/debug.h"
+#include "../include/difftest.h"
+#include "../include/isa.h"
+#include "../include/disasm.h"
 #include "../include/macro.h"
 #include "../include/paddr.h"
+#include "../include/trace.h"
 #include "../include/utils.h"
 #include <Vysyx_24090013_top.h>
+#include <cstdint>
+#include <cstring>
 #include <getopt.h>
-#include <verilated.h>
 
 /* void init_rand(); */
 /* void init_log(const char *log_file); */
-/* void parse_elf(const char *elf_file); */
-/* void init_mem(); */
-/* void init_difftest(char *ref_so_file, long img_size, int port); */
 /* void init_device(); */
 /* void init_sdb(); */
 /* void init_disasm(const char *triple); */
 void sdb_set_batch_mode();
 
-NPCState npc_state = {.state = NPC_STOP};
+void init_mem();
+extern Vysyx_24090013_top *ysyx_24090013_top;
+void reset(int n, Vysyx_24090013_top *ysyx_24090013_top);
+
+NPCState npc_state = {NPC_STOP, 0, 0};
 
 static void welcome() {
   Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN),
@@ -33,7 +39,8 @@ static void welcome() {
   Log("Exercise: Please remove me in the source code and compile NPC again.");
 }
 
-extern Vysyx_24090013_top *ysyx_24090013_top;
+static constexpr uint32_t PMEM_BASE = 0x80000000u;
+static constexpr uint32_t PMEM_SIZE = 128u * 1024u * 1024u;
 
 static char *log_file = NULL;
 static char *diff_so_file = NULL;
@@ -42,7 +49,7 @@ static char *elf_file = NULL;
 static int difftest_port = 1234;
 
 static long load_img() {
-  if (img_file == NULL) {
+  if (img_file == nullptr) {
     Log("no image is given. use the default build-in image.");
     static const uint32_t img[] = {
         0x00000297, // auipc t0,0
@@ -51,33 +58,26 @@ static long load_img() {
         0x00100073, // ebreak (used as nemu_trap)
         0xdeadbeef, // some data
     };
-    for (int i = 0; i < sizeof(img) / sizeof(img[0]); i++) {
-      ysyx_24090013_top->inst_rom_1[i] = img[i];
-    }
-    return 4096; // built-in image size
+    std::memcpy(guest_to_host(PMEM_BASE), img, sizeof(img));
+    return sizeof(img);
   }
 
   FILE *fp = fopen(img_file, "rb");
-  Assert(fp, "can not open '%s'", img_file);
+  Assert(fp != nullptr, "can not open '%s'", img_file);
 
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
 
+  Assert(size >= 0, "failed to get the size of '%s'", img_file);
+  Assert(static_cast<uint64_t>(size) <= PMEM_SIZE,
+         "image is too large: %ld bytes", size);
+
   Log("the image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
-  unsigned char buffer[size];
-  int ret = fread(buffer, 1, size, fp);
-  assert(ret == size);
-
-  // assuming 'top' is the verilog instance
-  for (long i = 0; i < size; i += 4) {
-    // assuming each instruction is 4 bytes (32 bits)
-    unsigned int instruction = (buffer[i + 3] << 24) | (buffer[i + 2] << 16) |
-                               (buffer[i + 1] << 8) | buffer[i];
-    ysyx_24090013_top->inst_rom_1[i / 4] =
-        instruction; // load instruction into verilog memory
-  }
+  size_t ret = fread(guest_to_host(PMEM_BASE), 1, size, fp);
+  Assert(ret == static_cast<size_t>(size), "failed to read image '%s'",
+         img_file);
 
   fclose(fp);
   return size;
@@ -137,26 +137,28 @@ void init_monitor(int argc, char *argv[]) {
   /* set random seed. */
   /* init_rand(); */
 
-  /* /1* open the log file. *1/ */
-  /* init_log(log_file); */
+  /*  open the log file. */
+  init_log(log_file);
 
   /* initialize the elf file. */
-  /* parse_elf(elf_file); */
+  parse_elf(elf_file);
 
   /* initialize memory. */
-  /* init_mem(); */
+  init_mem();
 
   /* initialize devices. */
   /* ifdef(config_device, init_device()); */
 
-  /* perform isa dependent initialization. */
-  /* init_isa(); */
-
   /* load the image to memory. this will overwrite the built-in image. */
   long img_size = load_img();
 
+  /* reset RTL and capture its initial register state. */
+  ysyx_24090013_top->imem_rdata = 0;
+  reset(10, ysyx_24090013_top);
+  update_npc_state();
+
   /* initialize differential testing. */
-  /* init_difftest(diff_so_file, img_size, difftest_port); */
+  init_difftest(diff_so_file, img_size, difftest_port);
 
   /* initialize the simple debugger. */
   /* init_sdb(); */
@@ -171,6 +173,7 @@ void init_monitor(int argc, char *argv[]) {
   /*                                "bad"))) "-pc-linux-gnu" */
   /*   )); */
   /* #endif */
+  init_disasm("riscv32-pc-linux-gnu");
 
   /* display welcome message. */
   welcome();

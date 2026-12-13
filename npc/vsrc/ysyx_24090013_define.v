@@ -1,3 +1,6 @@
+`ifndef YSYX_24090013_DEFINE_V
+`define YSYX_24090013_DEFINE_V
+
 `define YSYX_24090013_PC_BASE_ADDR 32'h8000_0000
 
 `define YSYX_24090013_R_TYPE 4'b0001
@@ -53,3 +56,5 @@
                         assign PK_DEST[unpk_idx][((PK_WIDTH)-1):0] = PK_SRC[((PK_WIDTH)*unpk_idx+(PK_WIDTH-1)):((PK_WIDTH)*unpk_idx)]; \
                 end \
                 endgenerate
+
+`endif

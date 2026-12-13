@@ -1,4 +1,6 @@
 #include "../include/common.h"
+#include "../include/difftest.h"
+#include "../include/isa.h"
 #include "../include/utils.h"
 #include "Vysyx_24090013_top__Dpi.h"
 #include "svdpi.h"
@@ -7,6 +9,8 @@
 #include <Vysyx_24090013_top.h>
 #include <assert.h>
 #include <cstdint>
+#include <cstdio>
+#include <numeric>
 #include <stdlib.h>
 #include <verilated.h>
 
@@ -23,6 +27,7 @@ Vysyx_24090013_top *ysyx_24090013_top =
 
 extern void sdb_mainloop();
 void init_monitor(int, char *[]);
+riscv32_CPU_state npc{};
 
 void single_cycle(Vysyx_24090013_top *ysyx_24090013_top) {
   ysyx_24090013_top->clk = 0;
@@ -52,6 +57,12 @@ extern "C" void set_gpr_ptr(const svOpenArrayHandle r) {
   cpu_gpr = (uint32_t *)(((VerilatedDpiOpenVar *)r)->datap());
 }
 
+void update_npc_state() {
+  assert(cpu_gpr != nullptr);
+  memcpy(npc.gpr, cpu_gpr, sizeof(npc.gpr));
+  npc.pc = static_cast<uint32_t>(pc_value);
+}
+
 // 一个输出RTL中通用寄存器的值的示例
 void dump_gpr() {
   int i;
@@ -78,7 +89,6 @@ void dump_gpr() {
 
 int a = 0;
 extern "C" void ebreak(int situation, int inst) {
-  static int call_count = 0;
   npc_state.halt_pc = pc_value;
   npc_state.halt_ret = cpu_gpr[10];
   dump_gpr();
@@ -88,7 +98,6 @@ extern "C" void ebreak(int situation, int inst) {
       if (cpu_gpr[10] == 0) {
         printf("\33[1;32m HIT GOOD TRAP \33[0m at inst = 0x%08x   \n", inst);
       } else {
-        dump_gpr();
         printf("\33[1;31m HIT BAD TRAP \33[0m at inst = 0x%08x   \n", inst);
       }
       npc_state.state = NPC_END;
@@ -116,7 +125,6 @@ static void init_verilator() {
   Verilated::traceEverOn(true);
   ysyx_24090013_top->trace(tfp, 99);
   tfp->open("wave.vcd");
-  reset(10, ysyx_24090013_top);
 }
 int main(int argc, char **argv) {
 
@@ -124,7 +132,6 @@ int main(int argc, char **argv) {
 
   init_monitor(argc, argv);
 
-  printf("npc_state=%d", npc_state.state);
   /* initialize_target_value(); */
   sdb_mainloop();
 
@@ -138,7 +145,11 @@ int main(int argc, char **argv) {
   tfp->close();
   /* delete contextp; */
   delete tfp;
-  return 0;
+  close_log();
+  return (npc_state.state == NPC_ABORT ||
+          (npc_state.state == NPC_END && npc_state.halt_ret != 0))
+             ? 1
+             : 0;
 }
 
 /* #include<stdio.h> */

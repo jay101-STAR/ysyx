@@ -1,3 +1,6 @@
+`ifndef YSYX_24090013_REG_V
+`define YSYX_24090013_REG_V
+
 module ysyx_24090013_Reg #(
     parameter WIDTH = 1,
     parameter RESET_VAL = 0
@@ -14,3 +17,4 @@ module ysyx_24090013_Reg #(
   end
 endmodule
 
+`endif

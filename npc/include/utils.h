@@ -59,20 +59,21 @@ uint64_t get_time();
 #define ANSI_FMT(str, fmt) fmt str ANSI_NONE
 
 #define log_write(...)                                                         \
-  IFDEF(                                                                       \
-      CONFIG_TARGET_NATIVE_ELF, do {                                           \
-        extern FILE *log_fp;                                                   \
-        extern bool log_enable();                                              \
-        if (log_enable()) {                                                    \
-          fprintf(log_fp, __VA_ARGS__);                                        \
-          fflush(log_fp);                                                      \
-        }                                                                      \
-      } while (0))
+  do {                                                                         \
+    extern FILE *log_fp;                                                       \
+    if (1) {                                                                   \
+      fprintf(log_fp, __VA_ARGS__);                                            \
+      fflush(log_fp);                                                          \
+    }                                                                          \
+  } while (0)
 
 #define _Log(...)                                                              \
   do {                                                                         \
     printf(__VA_ARGS__);                                                       \
     log_write(__VA_ARGS__);                                                    \
   } while (0)
+
+void init_log(const char *log_file);
+void close_log();
 
 #endif

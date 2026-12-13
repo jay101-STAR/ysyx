@@ -1,28 +1,29 @@
 module ysyx_24090013_top (
     input clk,
     input rst,
-    input [16383:0] inst_rom_1
+    input  [31:0] imem_rdata,
+    output        imem_ren,
+    output [31:0] imem_addr
+`ifdef SYNTHESIS
+    ,
+    output [31:0] synth_pc,
+    output [31:0] synth_inst
+`endif
 
 );
 
-  wire [31:0] instrom_openmips_data;
-  wire [31:0] openmips_instrom_addr;
-  wire        openmips_instrom_ren;
+`ifdef SYNTHESIS
+  assign synth_pc   = imem_addr;
+  assign synth_inst = imem_rdata;
+`endif
 
   ysyx_24090013_openmips ysyx_24090013_openmips0 (
       .clk(clk),
       .rst(rst),
 
-      .instrom_openmips_data(instrom_openmips_data),
-      .openmips_instrom_addr(openmips_instrom_addr),
-      .openmips_instrom_ren (openmips_instrom_ren)
-  );
-
-  ysyx_24090013_instrom ysyx_24090013_instrom0 (
-      .inst_rom_1(inst_rom_1),
-      .openmips_instrom_ren(openmips_instrom_ren),
-      .openmips_instrom_addr(openmips_instrom_addr),
-      .instrom_openmips_data(instrom_openmips_data)
+      .instrom_openmips_data(imem_rdata),
+      .openmips_instrom_addr(imem_addr),
+      .openmips_instrom_ren (imem_ren)
   );
 
 

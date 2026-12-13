@@ -10,7 +10,9 @@ module ysyx_24090013_pc (
 );
 
   //DPI-C
+`ifndef SYNTHESIS
   import "DPI-C" function void get_pc_value(input int station);
+`endif
 
   wire [31:0] new_pc;
   assign new_pc = ex_pc_pc_wen ? ex_pc_pc_data : next_pc + 4;
@@ -34,20 +36,13 @@ module ysyx_24090013_pc (
       .dout(next_pc),
       .wen (ren)
   );
-  ysyx_24090013_Reg #(
-      .WIDTH(1),
-      .RESET_VAL(1'b0)
-  ) en (
-      .clk (clk),
-      .rst (rst),
-      .din (1'b1),
-      .dout(ren),
-      .wen (1'b1)
-  );
+  assign ren = !rst;
 
+`ifndef SYNTHESIS
   always @(*) begin
 
-    get_pc_value(new_pc);
+    get_pc_value(pc_id_pc);
 
   end
+`endif
 endmodule

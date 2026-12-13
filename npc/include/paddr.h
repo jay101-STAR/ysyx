@@ -18,9 +18,10 @@
 
 #include "common.h"
 
-#define PMEM_LEFT  ((paddr_t)CONFIG_MBASE)
-#define PMEM_RIGHT ((paddr_t)CONFIG_MBASE + CONFIG_MSIZE - 1)
-#define RESET_VECTOR (PMEM_LEFT + CONFIG_PC_RESET_OFFSET)
+static constexpr paddr_t PMEM_LEFT = 0x80000000u;
+static constexpr size_t NPC_PMEM_SIZE = 128u * 1024u * 1024u;
+static constexpr paddr_t PMEM_RIGHT = PMEM_LEFT + NPC_PMEM_SIZE - 1;
+static constexpr paddr_t RESET_VECTOR = PMEM_LEFT;
 
 /* convert the guest physical address in the guest program to host virtual address in NEMU */
 uint8_t* guest_to_host(paddr_t paddr);

@@ -1,7 +1,6 @@
 `include "ysyx_24090013_define.v"
 `include "ysyx_24090013_muxwithdefault.v"
 module ysyx_24090013_id (
-    /* input reset, */
     input  [31:0] id_inst,
     input  [31:0] reg_id_rs1_data,
     reg_id_rs2_data,
@@ -18,11 +17,6 @@ module ysyx_24090013_id (
     output [ 3:0] id_ex_aluc,
     output [ 7:0] id_ex_alucex
 );
-  //DPI-C
-  import "DPI-C" function void ebreak(
-    input int station,
-    input int inst
-  );
 
   wire [ 2:0] func3 = id_inst[14:12];
   wire [ 6:0] op7 = id_inst[6:0];
@@ -42,10 +36,10 @@ module ysyx_24090013_id (
   wire [7:0] id_ex_alucex1, id_ex_alucex2;
   assign id_reg_rs1_addr = id_inst[19:15];
   assign id_reg_rs2_addr = id_inst[24:20];
-  assign id_ex_rd_addr = id_inst[11:7];
+  assign id_ex_rd_addr   = id_inst[11:7];
 
   //传递pc值
-  assign id_ex_pc = pc_id_pc;
+  assign id_ex_pc        = pc_id_pc;
 
   ysyx_24090013_muxwithdefault #(7, 7, 4) i1 (
       inst_type,
@@ -211,18 +205,8 @@ module ysyx_24090013_id (
   /* reg  ebreak_called = 0; */
   /* reg ebreak_triggered = 0; */
 
-  always @(*) begin
-    if (inst_type == `YSYX_24090013_I_TYPE_E_TYPE) begin
-      if (func3 == 3'b000) begin
-        ebreak(`HIT_TRAP, id_inst);
-      end else begin
-        ebreak(`HIT_BAD_TRAP, id_inst);
-      end
-    end
-  end
 
 
 
 
 endmodule
-

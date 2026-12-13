@@ -1,3 +1,6 @@
+`ifndef YSYX_24090013_MUXWITHDEFAULT_V
+`define YSYX_24090013_MUXWITHDEFAULT_V
+
 
 module ysyx_24090013_muxwithdefault #(parameter NR_KEY = 2, parameter KEY_LEN = 1, parameter DATA_LEN = 1) (
   output [DATA_LEN-1:0] out,
@@ -45,3 +48,4 @@ module ysyx_24090013_MuxKeyInternal #(parameter NR_KEY = 2, parameter KEY_LEN = 
 endmodule
 
 
+`endif

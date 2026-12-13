@@ -1,0 +1,6 @@
+ftrace: 0x80000000: call [caller@0x80000010]
+ftrace: 0x80000010:   call_tail [direct_tail@0x80000014]
+ftrace: 0x80000028:   call_tail [indirect_tail@0x8000002c]
+ftrace: 0x8000002c: ret [indirect_tail]
+ftrace: 0x80000004: call [alternate@0x80000030]
+ftrace: 0x80000030: ret [alternate]

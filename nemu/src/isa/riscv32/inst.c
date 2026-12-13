@@ -134,8 +134,8 @@ static int decode_exec(Decode *s) {
           R(rd) = src1 & src2);
   INSTPAT("??????? ????? ????? 111 ????? 00100 11", andi, I,
           R(rd) = src1 & imm);
-  // INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add    , R, R(rd) = src1
-  // + src2);
+  INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add, R,
+          R(rd) = src1 + src2);
   INSTPAT("??????? ????? ????? 000 ????? 00100 11", addi, I,
           R(rd) = src1 + imm);
   INSTPAT("0100000 ????? ????? 000 ????? 01100 11", sub, R,
@@ -158,18 +158,25 @@ static int decode_exec(Decode *s) {
       R(rd) = s->pc + 4;
       // for ftrace
       IFDEF(
-          CONFIG_ITRACE, if (rd == 1) { ftrace_call(s->pc, s->dnpc, false); }));
+          CONFIG_ITRACE,
+          if (rd == 1 || rd == 5) {
+            ftrace_call(s->pc, s->dnpc, false);
+          } else if (rd == 0) {
+            ftrace_call(s->pc, s->dnpc, true);
+          }));
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I,
           s->dnpc = (imm + src1) & (~1);
           R(rd) = s->pc + 4;
           // for ftrace
           IFDEF(
               CONFIG_ITRACE,
-              if (rd == 1) {
+              if (rd == 1 || rd == 5) {
                 ftrace_call(s->pc, s->dnpc, false);
-              } else if (s->isa.inst.val == 0x00008067) {
+              } else if (rd == 0 && imm == 0 &&
+                         (((s->isa.inst.val >> 15) & 0x1f) == 1 ||
+                          ((s->isa.inst.val >> 15) & 0x1f) == 5)) {
                 ftrace_ret(s->pc);
-              } else if (rd == 0 && imm == 0) {
+              } else if (rd == 0) {
                 ftrace_call(s->pc, s->dnpc, true);
               }));
   INSTPAT(
